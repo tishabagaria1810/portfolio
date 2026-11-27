@@ -37,7 +37,7 @@ export function Hero() {
 
     tryPlayWithSound();
 
-    const unlock = async () => {
+    const unlockOnKey = async () => {
       if (unlocked || !videoRef.current) return;
       unlocked = true;
       try {
@@ -50,14 +50,10 @@ export function Hero() {
       }
     };
 
-    window.addEventListener("pointerdown", unlock, { once: true });
-    window.addEventListener("keydown", unlock, { once: true });
-    window.addEventListener("touchend", unlock, { once: true });
+    window.addEventListener("keydown", unlockOnKey, { once: true });
 
     return () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-      window.removeEventListener("touchend", unlock);
+      window.removeEventListener("keydown", unlockOnKey);
     };
   }, []);
 
