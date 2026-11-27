@@ -127,16 +127,15 @@ export function Hero() {
       <div className="absolute inset-0 z-10 pointer-events-none">
         <video
           ref={videoRef}
+          src="/hero/hero.mp4"
+          autoPlay
           muted
           loop
           playsInline
           preload="auto"
           aria-label={`Self-introduction video of ${PROFILE.name}`}
           className="w-full h-full object-cover object-center"
-        >
-          <source src="/hero/hero.webm" type="video/webm" />
-          <source src="/hero/hero.mp4" type="video/mp4" />
-        </video>
+        />
         <div
           aria-hidden="true"
           className="absolute inset-x-0 bottom-0 h-72 md:h-80 bg-gradient-to-t from-[var(--paper)] via-[var(--paper)]/90 to-transparent"
