@@ -5,6 +5,15 @@ import { SKILL_FAMILIES, SKILL_GROUPS, type SkillItem } from "@/lib/data";
 import { useInView } from "@/lib/hooks";
 import { getBrandColor, TechLogo } from "@/components/ui/TechLogo";
 
+const FAMILY_TINTS: Record<string, string> = {
+  Frontend: "bg-[#f3f6fb] border-[#d6e2f5]",
+  Backend: "bg-[#f2f8f4] border-[#cfe8d7]",
+  "AI/ML": "bg-[#f7f3fb] border-[#e1d4f2]",
+  Databases: "bg-[#fbf6ef] border-[#f0dfc6]",
+  "Core Concepts": "bg-[#f2f7f8] border-[#cde3e7]",
+  "Soft Skills": "bg-[#faf3f4] border-[#eed4d7]",
+};
+
 export function Skills() {
   const [activeFamily, setActiveFamily] = useState<string>("All");
   const [selected, setSelected] = useState<SkillItem>(SKILL_GROUPS[5]); // Python default
@@ -82,12 +91,12 @@ export function Skills() {
                   style={{
                     transitionDelay: inView ? `${delay}ms` : "0ms",
                   }}
-                  className={`skill-tile aspect-square rounded-2xl p-2.5 flex flex-col justify-between text-left transition-all duration-500 ${
+                  className={`skill-tile aspect-square rounded-2xl p-2.5 flex flex-col justify-between text-left transition-all duration-500 border ${
                     inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                   } ${
                     isSelected
-                      ? "bg-[var(--ink)] text-white shadow-[0_14px_32px_-12px_rgba(13,13,13,0.28)]"
-                      : "bg-white text-[var(--ink)] shadow-[inset_0_0_0_1px_var(--line)] hover:shadow-[inset_0_0_0_1px_rgba(13,13,13,0.3)]"
+                      ? "bg-[var(--ink)] text-white border-[var(--ink)] shadow-[0_14px_32px_-12px_rgba(13,13,13,0.28)]"
+                      : `${FAMILY_TINTS[skill.family] ?? "bg-white border-[var(--line)]"} text-[var(--ink)] hover:border-[var(--ink)]/40`
                   }`}
                 >
                   <span
