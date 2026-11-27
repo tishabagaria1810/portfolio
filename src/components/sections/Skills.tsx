@@ -6,12 +6,12 @@ import { useInView } from "@/lib/hooks";
 import { getBrandColor, TechLogo } from "@/components/ui/TechLogo";
 
 const FAMILY_TINTS: Record<string, string> = {
-  Frontend: "bg-[#f3f6fb] border-[#d6e2f5]",
-  Backend: "bg-[#f2f8f4] border-[#cfe8d7]",
-  "AI/ML": "bg-[#f7f3fb] border-[#e1d4f2]",
-  Databases: "bg-[#fbf6ef] border-[#f0dfc6]",
-  "Core Concepts": "bg-[#f2f7f8] border-[#cde3e7]",
-  "Soft Skills": "bg-[#faf3f4] border-[#eed4d7]",
+  Frontend: "bg-[#232738] text-white border-transparent",
+  Backend: "bg-[#625e5c] text-white border-transparent",
+  "AI/ML": "bg-[#9d9189] text-white border-transparent",
+  Databases: "bg-[#c9beb3] text-[var(--ink)] border-transparent",
+  "Core Concepts": "bg-[#dfd8ce] text-[var(--ink)] border-transparent",
+  "Soft Skills": "bg-[#ece7df] text-[var(--ink)] border-[var(--line)]",
 };
 
 export function Skills() {
@@ -57,11 +57,10 @@ export function Skills() {
                 type="button"
                 onClick={() => handleFamilyChange(family)}
                 aria-pressed={active}
-                className={`rounded-full px-4 py-1.5 text-xs font-mono uppercase tracking-wider transition-all duration-300 ${
-                  active
-                    ? "bg-[var(--ink)] text-white"
-                    : "bg-white text-[var(--ink-2)] shadow-[inset_0_0_0_1px_var(--line)] hover:bg-[var(--soft)]"
-                }`}
+                className={`rounded-full px-4 py-1.5 text-xs font-mono uppercase tracking-wider transition-all duration-300 ${active
+                  ? "bg-[var(--ink)] text-white"
+                  : "bg-white text-[var(--ink-2)] shadow-[inset_0_0_0_1px_var(--line)] hover:bg-[var(--soft)]"
+                  }`}
               >
                 {family}
               </button>
@@ -75,11 +74,12 @@ export function Skills() {
         >
           {/* 8-col desktop / 4-col mobile periodic grid */}
           <div className="grid grid-cols-4 md:grid-cols-8 gap-2.5">
-            {visibleSkills.map((skill, idx) => {
+            {SKILL_GROUPS.map((skill, idx) => {
               const row = Math.floor(idx / 8);
               const col = idx % 8;
               const delay = (row + col) * 40;
-              const isSelected = selected.id === skill.id;
+              const matches =
+                activeFamily === "All" || skill.family === activeFamily;
 
               return (
                 <button
@@ -91,29 +91,20 @@ export function Skills() {
                   style={{
                     transitionDelay: inView ? `${delay}ms` : "0ms",
                   }}
-                  className={`skill-tile aspect-square rounded-2xl p-2.5 flex flex-col justify-between text-left transition-all duration-500 border ${
-                    inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                  className={`skill-tile aspect-square rounded-2xl p-2.5 flex flex-col justify-between text-left transition-all duration-300 border hover:scale-105 ${
+                    inView ? "translate-y-0" : "opacity-0 translate-y-4"
                   } ${
-                    isSelected
-                      ? "bg-[var(--ink)] text-white border-[var(--ink)] shadow-[0_14px_32px_-12px_rgba(13,13,13,0.28)]"
-                      : `${FAMILY_TINTS[skill.family] ?? "bg-white border-[var(--line)]"} text-[var(--ink)] hover:border-[var(--ink)]/40`
-                  }`}
+                    FAMILY_TINTS[skill.family] ??
+                    "bg-white text-[var(--ink)] border-[var(--line)]"
+                  } ${inView ? (matches ? "opacity-100" : "opacity-50") : ""}`}
                 >
-                  <span
-                    className={`font-mono text-[10px] leading-none ${
-                      isSelected ? "text-white/60" : "text-[var(--mute)]"
-                    }`}
-                  >
+                  <span className="font-mono text-[10px] leading-none opacity-65">
                     {String(skill.number).padStart(2, "0")}
                   </span>
                   <span className="text-lg md:text-xl font-bold tracking-tight leading-none">
                     {skill.symbol}
                   </span>
-                  <span
-                    className={`text-[10px] leading-tight truncate w-full ${
-                      isSelected ? "text-white/80" : "text-[var(--ink-2)]"
-                    }`}
-                  >
+                  <span className="text-[10px] leading-tight truncate w-full opacity-85">
                     {skill.name}
                   </span>
                 </button>
